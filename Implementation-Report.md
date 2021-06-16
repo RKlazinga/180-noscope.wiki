@@ -16,7 +16,7 @@ _Figure 1: Labelling UI. The source image is on the left, with markers for persp
 
 ### Perspective correction
 The perspective correction network takes in a 256x256 square cropped version of the input image, and produces 8 values between 0 and 256, indicating the X and Y coordinates of 4 corner-points of the dart board. 
-This network uses a simple AlexNet-like structure, with 
+This network uses a simple AlexNet-like structure, with 7 convolutional layers separated by maxpool layers, ending in 2 full connected layers. The sizes of these layers can be found [here](https://pastebin.com/j6C648dq). The network has a total of 7.1 million trainable parameters.
 
 Example output of the network is visualised in Figure 2
 ![Perspective net output](https://i.imgur.com/uliLGLm.png)
