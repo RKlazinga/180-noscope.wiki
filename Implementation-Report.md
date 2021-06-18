@@ -35,7 +35,7 @@ _Figure 2: Example of perspective network data augmentation_
 In order to create a larger dataset for the classification network we created a script that would use actual images of boards and darts to create new images. The method first takes a clear image of the board, then we randomly select a dart from a set of transparent centered dart images. Afterwards we rotate and perspective shift the dart to make it more unique. After this step we choose a random square on the board and place the dart in a random position on the board. This already gives us a decent generated image, but we're not done yet. At the end we take the composited board+dart image and apply similar augmentations on it similar to the perspective augmentation task. This changes the lighting and introduces some slight perspective transforms as the output from the perspective network may not be as clear as we would like. A peer reviewed[1] and scientific explanation of the image generation pipeline can be seen below.
 
 ![Classification Generation](https://i.imgur.com/dqqShhj.png)
-_Figure 2: Classification Image Generation. The source image is on the left, the selection of darts is followed, then we apply some magic as explained previously and the output is on the right._
+_Figure 3: Classification Image Generation. The source image is on the left, the selection of darts is followed, then we apply some magic as explained previously and the output is on the right._
 
 
 ## Perspective correction
