@@ -62,6 +62,7 @@ Another attempt was to use the same architecture but to then try to create a hea
 
 
 # Discussion
+
 It is of course unfortunate that our efforts weren't fruitful but there could be a reason why. First of all CNN's have a specific characteristic that sets them apart from traditional neural networks which is of great benefit in image recognition: translation equivariance. This property means that the position in the image doesn't matter to the CNN and will classify images with any translations similarly. This could have negative repercussions to a CNN that actually want to figure out the position of objects in an image. Other object detection papers use either traditional techniques or a different neural network to figure out the bounding boxes of objects first before classifying it.
 ---
 
