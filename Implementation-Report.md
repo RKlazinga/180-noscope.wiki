@@ -59,6 +59,7 @@ On the first attempt we chose to make the architecture of this network is simila
 Another attempt was to use the same architecture but to then try to create a heatmap of probabilities of regions in which the dart landed. To do this we changed the output of the network to 4096 different dimensions, we chose this since it is the same size as a 64x64 image. The theory was that a 256x256 would be converted to a 64x64 probability heatmap and then extracting the score from this probability heatmap using traditional methods. However when training we saw that this method seemed to create a replica of the board in the heatmap space where each square is equally likely. This again is not what we were looking for.
 
 ![Heatmap](https://i.imgur.com/pfc3ryq.png)
+
 _Figure 5: Output of the heatmap network. Don't be fooled by the yellow dot, it's there on every single input_
 
 # Results, Discussion & Conclusion
