@@ -1,5 +1,5 @@
 # Introduction
-This implementation report describes our efforts in designing and training a deep-learning-based computer vision system to identify darts on a dart board. The goal of our method is to take any image containing a dartboard as input (with one dart stuck in the board), and ultimately producing a classification of the section in which the tip of dart is stuck.
+This implementation report describes our efforts in designing and training a deep-learning-based computer vision system to identify darts on a dart board. The goal of our method is to take any image containing a dartboard as input (with one dart stuck in the board), and ultimately produce a classification of the section in which the tip of dart is stuck.
 
 In this report, we will first describe our architecture, followed by dataset collection and neural network designs. Finally, we will discuss our results, and possible future improvements.
 
@@ -14,7 +14,9 @@ Our method consists of two separately trained CNNs:
 
 ## Data collection
 Before we describe the two networks in detail, we will cover our method of data collection. Since we could not find any appropriate dataset for training these models, we constructed this dataset ourselves. For that purpose, a data collection UI was designed using PyQt5. With this UI, an image can be labelled in two ways: by indicating the correct perspective warp coordinates, and by classifying which sections contain a dart. An example of the UI can be found in Figure 1.
+
 ![Labelling UI](https://i.imgur.com/BySfy2C.png)
+
 _Figure 1: Labelling UI. The source image is on the left, with markers for perspective corner-points. The perspective-warped image is previewed in the top right. In the bottom right, the sections containing a dart can be marked in blue._
 
 ## Data Augmentation
@@ -29,6 +31,7 @@ For training the perspective network, a set of 151 input images was labelled. Ho
 * A per-pixel gaussian noise is added (the gaussian has a random standard deviation between 5 and 10)
 
 An example of 3 images produced by this augmentation can be found in Figure 2.
+
 ![Perspective augmentation](https://i.imgur.com/JmoC6EP.png)
 
 _Figure 2: Example of perspective network data augmentation_
@@ -36,6 +39,7 @@ _Figure 2: Example of perspective network data augmentation_
 In order to create a larger dataset for the classification network we created a script that would use actual images of boards and darts to create new images. The method first takes a clear image of the board, then we randomly select a dart from a set of transparent centered dart images. Afterwards we rotate and perspective shift the dart to make it more unique. After this step we choose a random square on the board and place the dart in a random position on the board. This already gives us a decent generated image, but we're not done yet. At the end we take the composited board+dart image and apply similar augmentations on it similar to the perspective augmentation task. This changes the lighting and introduces some slight perspective transforms as the output from the perspective network may not be as clear as we would like. An extremely scientific explanation of the image generation pipeline can be seen below.
 
 ![Classification Generation](https://i.imgur.com/dqqShhj.png)
+
 _Figure 3: Classification Image Generation. The source image is on the left, the selection of darts is followed, then we apply some magic as explained previously and the output is on the right._
 
 
@@ -43,8 +47,10 @@ _Figure 3: Classification Image Generation. The source image is on the left, the
 The perspective correction network takes in a 256x256 square cropped version of the input image, and produces 8 values between 0 and 256, indicating the X and Y coordinates of 4 corner-points of the dart board. 
 This network uses a simple AlexNet-like structure, with 7 convolutional layers separated by maxpool layers, ending in 2 full connected layers. The sizes of these layers can be found [here](https://pastebin.com/j6C648dq). The network has a total of 7.1 million trainable parameters.
 
-Example output of the network is visualised in Figure 2
+Example output of the network is visualised in Figure 4.
+
 ![Perspective net output](https://i.imgur.com/uliLGLm.png)
+
 _Figure 4: Perspective network output. Ground truth is indicated by white markers, network output by red markers._
 
 Formally, the network reached an accuracy of 2.71 average pixel error on an independent test set. As can be observed in Figure 2, this accuracy is not perfect, but generally good enough to center the dart board and remove extreme perspective warping.
@@ -64,7 +70,8 @@ _Figure 5: Output of the heatmap network. Don't be fooled by the yellow dot, it'
 
 # Results, Discussion & Conclusion
 
-In this project, we designed a pipeline for Deep-Learning-based dart board recognition and parsing. Unfortunately, our efforts were hampered by lacking performance in the actual classification of darts in the board. The networks we trained strongly _underfitted_ by simply  choosing regions in the middle of the board, since this was (on average) the safest answer. A final example run can be seen in Figure 5.
+In this project, we designed a pipeline for Deep-Learning-based dart board recognition and parsing. Unfortunately, our efforts were hampered by lacking performance in the actual classification of darts in the board. The networks we trained strongly _underfitted_ by simply  choosing regions in the middle of the board, since this was (on average) the safest answer. A final example run can be seen in Figure 6.
+
 ![Final run](https://i.imgur.com/EohN78M.png)
 
 _Figure 6: Example running of final networks_
@@ -73,7 +80,7 @@ There are a number of factors that could have caused these problems:
 - Our dataset of real-world images was very small (151 images). For the perspective network, these images could be perspective warped to generate realistic new training samples, thereby greatly augmenting the dataset and allowing a network to be trained. For the classification network, such augmentation of the real images was more difficult, since the network expects a _non-warped_ image as input.
 - In terms of artificial data, it is possible that our image-generation process was not physically accurate enough to make sense for the network. An example that comes to mind is monocular depth estimation, where pasting a patch into the image has no impact on the estimated pixel-wise depth, _until_ you give that image a shadow! Since we never simulate the lighting on the darts, it is possible the network had trouble recognising them in the first place.
 - CNN's are translation equivariant. Normally, this is a desirable property for image recognition, but in our case it makes them a bit unsuited for determining absolute position of a patch that can appear anywhere on the image. Other object detection papers use either traditional techniques or a different neural network to figure out the bounding boxes of objects first before classifying it.
-- The classification task in general is much, much more difficult than the perspective shifting task. Even we have trouble finding the dart in the image sometimes. The darts are small, poorly lit, and appear in various shapes. Since the images are perspective corrected, the darts may have a very warped appearance, being much longer in one axis than what is physically accurate. This further complicates the task of recognising what is and is not a dart
+- The classification task in general is much, much more difficult than the perspective shifting task. Even we have trouble finding the dart in the image sometimes. The darts are small, poorly lit, and appear in various shapes. Since the images are perspective corrected, the darts may have a very warped appearance (see figure 6), being much longer in one axis than what is physically accurate. This further complicates the task of recognising what is and is not a dart.
 - Our real-world images were taken with very flat (overcast) lighting and no lamp in the room itself. If a strong point light would have been present, perhaps the resulting shadow would have made dart recognition easier, since it indicated 3D depth.
 
 We believe our difficulties with dart recognition are caused by a combination of the above issues. However, these are almost all solvable problems, and a future project could certainly address them and hopefully produce better results.
