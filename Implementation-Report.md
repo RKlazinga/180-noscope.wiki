@@ -30,6 +30,7 @@ For training the perspective network, a set of 151 input images was labelled. Ho
 
 An example of 3 images produced by this augmentation can be found in Figure 2.
 ![Perspective augmentation](https://i.imgur.com/JmoC6EP.png)
+
 _Figure 2: Example of perspective network data augmentation_
 ### Classification generation
 In order to create a larger dataset for the classification network we created a script that would use actual images of boards and darts to create new images. The method first takes a clear image of the board, then we randomly select a dart from a set of transparent centered dart images. Afterwards we rotate and perspective shift the dart to make it more unique. After this step we choose a random square on the board and place the dart in a random position on the board. This already gives us a decent generated image, but we're not done yet. At the end we take the composited board+dart image and apply similar augmentations on it similar to the perspective augmentation task. This changes the lighting and introduces some slight perspective transforms as the output from the perspective network may not be as clear as we would like. An extremely scientific explanation of the image generation pipeline can be seen below.
@@ -52,7 +53,7 @@ Formally, the network reached an accuracy of 2.71 average pixel error on an inde
 The dart classification network takes the transformed dartboard from the perspective correction network and aims to classify the square in which the dart landed. In our attempts to do this we have used multiple different network architectures and will go over each one briefly and in the end discuss why our attempts were not fruitful.
 
 ### AlexNet-esque networks
-On the first attempt we chose to make the architecture of this network is similar to the perspective correction network as we thought this would just be a simple classification task which AlexNet is well suited for. We tried both a network with 1 output per class to see whether a simple classification task with cross-entropy loss or 2 x,y outputs with root mean squared error loss. However the classification task always stayed with a terrible classifcation loss and the coordinate version always seemed to find an average position in the dataset and stay there. After testing many different sizes we decided to try something else.
+On the first attempt we chose to make the architecture of this network is similar to the perspective correction network as we thought this would just be a simple classification task which AlexNet is well suited for. We first tried a network with a one-hot encoded output of 82 classes using cross-entropy loss. However this classification task retained a terrible classifcation loss. Next, we tried a "coordinate" regression network that gave 2 x,y outputs (the location of the tip of the dart) with root mean squared error loss. The coordinate version always seemed to find an average position in the dataset and stay there. After testing many different sizes we decided to try something else.
 
 ### Heatmap network
 Another attempt was to use the same architecture but to then try to create a heatmap of probabilities of regions in which the dart landed. To do this we changed the output of the network to 4096 different dimensions, we chose this since it is the same size as a 64x64 image. The theory was that a 256x256 would be converted to a 64x64 probability heatmap and then extracting the score from this probability heatmap using traditional methods. However when training we saw that this method seemed to create a replica of the board in the heatmap space where each square is equally likely. This again is not what we were looking for.
@@ -62,6 +63,7 @@ Another attempt was to use the same architecture but to then try to create a hea
 
 In this project, we designed a pipeline for Deep-Learning-based dart board recognition and parsing. Unfortunately, our efforts were hampered by lacking performance in the actual classification of darts in the board. The networks we trained strongly _underfitted_ by simply  choosing regions in the middle of the board, since this was (on average) the safest answer. A final example run can be seen in Figure 5.
 ![Final run](https://i.imgur.com/f16Mdph.png)
+
 _Figure 5: Example running of final networks_
 
 There are a number of factors that could have caused these problems:
