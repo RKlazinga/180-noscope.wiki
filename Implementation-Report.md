@@ -32,7 +32,7 @@ An example of 3 images produced by this augmentation can be found in Figure 2.
 ![Perspective augmentation](https://i.imgur.com/JmoC6EP.png)
 _Figure 2: Example of perspective network data augmentation_
 ### Classification generation
-In order to create a larger dataset for the classification network we created a script that would use actual images of boards and darts to create new images. The method first takes a clear image of the board, then we randomly select a dart from a set of transparent centered dart images. Afterwards we rotate and perspective shift the dart to make it more unique. After this step we choose a random square on the board and place the dart in a random position on the board. This already gives us a decent generated image, but we're not done yet. At the end we take the composited board+dart image and apply similar augmentations on it similar to the perspective augmentation task. This changes the lighting and introduces some slight perspective transforms as the output from the perspective network may not be as clear as we would like. A peer reviewed[1] and scientific explanation of the image generation pipeline can be seen below.
+In order to create a larger dataset for the classification network we created a script that would use actual images of boards and darts to create new images. The method first takes a clear image of the board, then we randomly select a dart from a set of transparent centered dart images. Afterwards we rotate and perspective shift the dart to make it more unique. After this step we choose a random square on the board and place the dart in a random position on the board. This already gives us a decent generated image, but we're not done yet. At the end we take the composited board+dart image and apply similar augmentations on it similar to the perspective augmentation task. This changes the lighting and introduces some slight perspective transforms as the output from the perspective network may not be as clear as we would like. An extremely scientific explanation of the image generation pipeline can be seen below.
 
 ![Classification Generation](https://i.imgur.com/dqqShhj.png)
 _Figure 3: Classification Image Generation. The source image is on the left, the selection of darts is followed, then we apply some magic as explained previously and the output is on the right._
@@ -61,7 +61,7 @@ Another attempt was to use the same architecture but to then try to create a hea
 # Results, Discussion & Conclusion
 
 In this project, we designed a pipeline for Deep-Learning-based dart board recognition and parsing. Unfortunately, our efforts were hampered by lacking performance in the actual classification of darts in the board. The networks we trained strongly _underfitted_ by simply  choosing regions in the middle of the board, since this was (on average) the safest answer. A final example run can be seen in Figure 5.
-![Final run](https://i.imgur.com/p8Ula6f.png)
+![Final run](https://i.imgur.com/f16Mdph.png)
 _Figure 5: Example running of final networks_
 
 There are a number of factors that could have caused these problems:
@@ -72,7 +72,3 @@ There are a number of factors that could have caused these problems:
 - Our real-world images were taken with very flat (overcast) lighting and no lamp in the room itself. If a strong point light would have been present, perhaps the resulting shadow would have made dart recognition easier, since it indicated 3D depth.
 
 We believe our difficulties with dart recognition are caused by a combination of the above issues. However, these are almost all solvable problems, and a future project could certainly address them and hopefully produce better results.
-
----
-
-[1]![Yes](https://i.imgur.com/H0FSMjz.png)
