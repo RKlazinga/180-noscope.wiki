@@ -54,12 +54,15 @@ The dart classification network takes the transformed dartboard from the perspec
 ### AlexNet-esque networks
 On the first attempt we chose to make the architecture of this network is similar to the perspective correction network as we thought this would just be a simple classification task which AlexNet is well suited for. We tried both a network with 1 output per class to see whether a simple classification task with cross-entropy loss or 2 x,y outputs with root mean squared error loss. However the classification task always stayed with a terrible classifcation loss and the coordinate version always seemed to find an average position in the dataset and stay there. After testing many different sizes we decided to try something else.
 
-### Others..
-//TODO: write
+### Heatmap network
+Another attempt was to use the same architecture but to then try to create a heatmap of probabilities of regions in which the dart landed. To do this we changed the output of the network to 4096 different dimensions, we chose this since it is the same size as a 64x64 image. The theory was that a 256x256 would be converted to a 64x64 probability heatmap and then extracting the score from this probability heatmap using traditional methods. However when training we saw that this method seemed to create a replica of the board in the heatmap space where each square is equally likely. This again is not what we were looking for.
 
 
 # Results & Conclusion
 
+
+# Discussion
+It is of course unfortunate that our efforts weren't fruitful but there could be a reason why. First of all CNN's have a specific characteristic that sets them apart from traditional neural networks which is of great benefit in image recognition: translation equivariance. This property means that the position in the image doesn't matter to the CNN and will classify images with any translations similarly. This could have negative repercussions to a CNN that actually want to figure out the position of objects in an image. Other object detection papers use either traditional techniques or a different neural network to figure out the bounding boxes of objects first before classifying it.
 ---
 
 [1]![Yes](https://i.imgur.com/H0FSMjz.png)
