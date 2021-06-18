@@ -1,7 +1,7 @@
 # Introduction
 This implementation report describes our efforts in designing and training a deep-learning-based computer vision system to identify darts on a dart board. The goal of our method is to take any image containing a dartboard as input (with one dart stuck in the board), and ultimately producing a classification of the section in which the tip of dart is stuck.
 
-In this report, we will first describe our architecture, followed by dataset collection and neural network designs
+In this report, we will first describe our architecture, followed by dataset collection and neural network designs. Finally, we will discuss our results, and possible future improvements.
 
 ### Previous Work
 We were unable to find any Deep Learning-based method that implements this dart board classification. 
