@@ -1,3 +1,5 @@
+_By Rembrandt Klazinga (r.f.klazinga@student.tudelft.nl, 4674642) & Simon Tulling (s.a.tulling@student.tudelft.nl, 4694341)_
+
 # Introduction
 This implementation report describes our efforts in designing and training a deep-learning-based computer vision system to identify darts on a dart board. The goal of our method is to take any image containing a dartboard as input (with one dart stuck in the board), and ultimately produce a classification of the section in which the tip of dart is stuck.
 
