@@ -71,11 +71,6 @@ There are a number of factors that could have caused this:
 
 We believe our difficulties with dart recognition are caused by a combination of the above issues. However, these are almost all solvable problems, and a future project could certainly address them and hopefully produce better results.
 
-
-
-# Discussion
-It is of course unfortunate that our efforts weren't fruitful but there could be a reason why. First of all CNN's have a specific characteristic that sets them apart from traditional neural networks which is of great benefit in image recognition: translation equivariance. This property means that the position in the image doesn't matter to the CNN and will classify images with any translations similarly. This could have negative repercussions to a CNN that actually want to figure out the position of objects in an image. Other object detection papers use either traditional techniques or a different neural network to figure out the bounding boxes of objects first before classifying it.
-
 ---
 
 [1]![Yes](https://i.imgur.com/H0FSMjz.png)
