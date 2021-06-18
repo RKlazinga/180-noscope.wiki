@@ -65,7 +65,7 @@ _Figure 5: Output of the heatmap network. Don't be fooled by the yellow dot, it'
 # Results, Discussion & Conclusion
 
 In this project, we designed a pipeline for Deep-Learning-based dart board recognition and parsing. Unfortunately, our efforts were hampered by lacking performance in the actual classification of darts in the board. The networks we trained strongly _underfitted_ by simply  choosing regions in the middle of the board, since this was (on average) the safest answer. A final example run can be seen in Figure 5.
-![Final run](https://i.imgur.com/f16Mdph.png)
+![Final run](https://i.imgur.com/EohN78M.png)
 
 _Figure 6: Example running of final networks_
 
