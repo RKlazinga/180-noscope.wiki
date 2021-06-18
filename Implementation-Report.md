@@ -44,7 +44,7 @@ This network uses a simple AlexNet-like structure, with 7 convolutional layers s
 
 Example output of the network is visualised in Figure 2
 ![Perspective net output](https://i.imgur.com/uliLGLm.png)
-_Figure 2: Perspective network output. Ground truth is indicated by white markers, network output by red markers._
+_Figure 4: Perspective network output. Ground truth is indicated by white markers, network output by red markers._
 
 Formally, the network reached an accuracy of 2.71 average pixel error on an independent test set. As can be observed in Figure 2, this accuracy is not perfect, but generally good enough to center the dart board and remove extreme perspective warping.
 
@@ -58,11 +58,13 @@ On the first attempt we chose to make the architecture of this network is simila
 Another attempt was to use the same architecture but to then try to create a heatmap of probabilities of regions in which the dart landed. To do this we changed the output of the network to 4096 different dimensions, we chose this since it is the same size as a 64x64 image. The theory was that a 256x256 would be converted to a 64x64 probability heatmap and then extracting the score from this probability heatmap using traditional methods. However when training we saw that this method seemed to create a replica of the board in the heatmap space where each square is equally likely. This again is not what we were looking for.
 
 
-# Results & Conclusion
-Discussion & Conclusion
+# Results, Discussion & Conclusion
 
-In this project, we designed a pipeline for Deep-Learning-based dart board recognition and parsing. Unfortunately, our efforts were hampered by lacking performance in the actual classification of darts in the board. The networks we trained strongly _underfitted_ by simply  choosing regions in the middle of the board, since this was (on average) the safest answer.
-There are a number of factors that could have caused this:
+In this project, we designed a pipeline for Deep-Learning-based dart board recognition and parsing. Unfortunately, our efforts were hampered by lacking performance in the actual classification of darts in the board. The networks we trained strongly _underfitted_ by simply  choosing regions in the middle of the board, since this was (on average) the safest answer. A final example run can be seen in Figure 5.
+![Final run](https://i.imgur.com/p8Ula6f.png)
+_Figure 5: Example running of final networks_
+
+There are a number of factors that could have caused these problems:
 - Our dataset of real-world images was very small (151 images). For the perspective network, these images could be perspective warped to generate realistic new training samples, thereby greatly augmenting the dataset and allowing a network to be trained. For the classification network, such augmentation of the real images was more difficult, since the network expects a _non-warped_ image as input.
 - In terms of artificial data, it is possible that our image-generation process was not physically accurate enough to make sense for the network. An example that comes to mind is monocular depth estimation, where pasting a patch into the image has no impact on the estimated pixel-wise depth, _until_ you give that image a shadow! Since we never simulate the lighting on the darts, it is possible the network had trouble recognising them in the first place.
 - CNN's are translation equivariant. Normally, this is a desirable property for image recognition, but in our case it makes them a bit unsuited for determining absolute position of a patch that can appear anywhere on the image. Other object detection papers use either traditional techniques or a different neural network to figure out the bounding boxes of objects first before classifying it.
