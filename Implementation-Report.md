@@ -58,13 +58,15 @@ On the first attempt we chose to make the architecture of this network is simila
 ### Heatmap network
 Another attempt was to use the same architecture but to then try to create a heatmap of probabilities of regions in which the dart landed. To do this we changed the output of the network to 4096 different dimensions, we chose this since it is the same size as a 64x64 image. The theory was that a 256x256 would be converted to a 64x64 probability heatmap and then extracting the score from this probability heatmap using traditional methods. However when training we saw that this method seemed to create a replica of the board in the heatmap space where each square is equally likely. This again is not what we were looking for.
 
+![Heatmap](https://i.imgur.com/pfc3ryq.png)
+_Figure 5: Output of the heatmap network. Don't be fooled by the yellow dot, it's there on every single input_
 
 # Results, Discussion & Conclusion
 
 In this project, we designed a pipeline for Deep-Learning-based dart board recognition and parsing. Unfortunately, our efforts were hampered by lacking performance in the actual classification of darts in the board. The networks we trained strongly _underfitted_ by simply  choosing regions in the middle of the board, since this was (on average) the safest answer. A final example run can be seen in Figure 5.
 ![Final run](https://i.imgur.com/f16Mdph.png)
 
-_Figure 5: Example running of final networks_
+_Figure 6: Example running of final networks_
 
 There are a number of factors that could have caused these problems:
 - Our dataset of real-world images was very small (151 images). For the perspective network, these images could be perspective warped to generate realistic new training samples, thereby greatly augmenting the dataset and allowing a network to be trained. For the classification network, such augmentation of the real images was more difficult, since the network expects a _non-warped_ image as input.
